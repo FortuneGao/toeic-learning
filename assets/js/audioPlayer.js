@@ -2,6 +2,7 @@
 
 import { state, ICONS } from './state.js';
 import { pcmToWavBlob } from './audioCodec.js';
+import { t } from './i18n.js';
 
 const audioEl = document.getElementById('mainAudio');
 const playerBar = document.getElementById('playerBar');
@@ -19,7 +20,7 @@ export function setPlayerLoading(isLoading) {
     progressContainer.style.pointerEvents = isLoading ? 'none' : 'auto';
     if (isLoading) {
         playBtn.innerHTML = ICONS.play;
-        btnSpeed.innerText = '載入中';
+        btnSpeed.innerText = t('audioLoading');
     } else {
         btnSpeed.innerText = state.playbackSpeed === 1.0 ? '1.0x' : state.playbackSpeed + 'x';
     }

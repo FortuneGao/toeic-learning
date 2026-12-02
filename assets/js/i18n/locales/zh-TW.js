@@ -1,4 +1,6 @@
 export default {
+    "audioLoading": "載入中",
+    "geminiEmptyResponse": "Gemini 回傳內容為空",
     "appTitle": "TOEIC AI Tutor",
     "settingsTitle": "設定",
     "settingsLanguageLabel": "介面語言",

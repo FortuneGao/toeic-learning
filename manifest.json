@@ -1,7 +1,8 @@
 {
-  "name": "TOEIC AI Tutor",
-  "short_name": "TOEIC Tutor",
-  "description": "AI-powered TOEIC learning assistant",
+  "lang": "zh-CN",
+  "name": "TOEIC AI 学习助手",
+  "short_name": "TOEIC 学习",
+  "description": "使用 AI 练习托业阅读、听力和口语",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,6 +1,5 @@
 // Live speaking session over Gemini native audio model (SDK mode).
 
-import { GoogleGenAI, Modality } from 'https://esm.run/@google/genai';
 import { LIVE_AUDIO_MODEL, state, VOICE_NAMES } from './state.js';
 import { t } from './i18n.js';
 import { SPEAKING_LEVELS, getSpeakingLevelByScore } from './speakingLevel.js';
@@ -180,6 +179,7 @@ function playPcm16Chunk(base64Data, sampleRate = 24000) {
 
 async function connectLive(topic, score = 700, level = '', accent = 'random') {
     emitStatus(t('speakingConnecting'));
+    const { GoogleGenAI, Modality } = await import('https://cdn.jsdelivr.net/npm/@google/genai@3.6.1/+esm');
     const ai = new GoogleGenAI({ apiKey: state.apiKey });
     const levelConfig = getSpeakingLevelConfig(level, score);
     const levelLabel = t(levelConfig.labelKey);

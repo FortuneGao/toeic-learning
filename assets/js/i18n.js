@@ -1,17 +1,20 @@
-const DEFAULT_LOCALE = 'zh-TW';
+const DEFAULT_LOCALE = 'zh-CN';
 
 export const SUPPORTED_LOCALES = [
+    { code: 'zh-CN', name: '简体中文' },
     { code: 'zh-TW', name: '繁體中文（台灣）' },
     { code: 'ko', name: '한국어' },
     { code: 'ja', name: '日本語' }
 ];
 
 const LOCALE_META = {
+    'zh-CN': { name: 'Simplified Chinese', inLocal: '简体中文' },
     'zh-TW': { name: 'Traditional Chinese', inLocal: '繁體中文' },
     ko: { name: 'Korean', inLocal: '한국어' },
     ja: { name: 'Japanese', inLocal: '日本語' }
 };
 
+import ZH_CN from './i18n/locales/zh-CN.js';
 import ZH_TW from './i18n/locales/zh-TW.js';
 import KO from './i18n/locales/ko.js';
 import JA from './i18n/locales/ja.js';
@@ -21,6 +24,7 @@ function withZhTwDefaults(localePack) {
 }
 
 const TRANSLATIONS = {
+    'zh-CN': ZH_CN,
     'zh-TW': ZH_TW,
     ko: withZhTwDefaults(KO),
     ja: withZhTwDefaults(JA)
@@ -39,6 +43,7 @@ export function getLocale() {
 export function setLocale(locale) {
     currentLocale = normalizeLocale(locale);
     document.documentElement.lang = currentLocale;
+    document.title = t('appTitle');
     return currentLocale;
 }
 
@@ -54,6 +59,7 @@ export function detectBrowserLocale() {
 
         const lower = lang.toLowerCase();
         if (lower.startsWith('zh-hant') || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo') return 'zh-TW';
+        if (lower === 'zh' || lower.startsWith('zh-')) return 'zh-CN';
         if (lower.startsWith('ko')) return 'ko';
         if (lower.startsWith('ja')) return 'ja';
     }

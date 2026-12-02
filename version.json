@@ -1,7 +1,7 @@
 {
-  "version": "1.4.2",
-  "date": "2026-10-30",
+  "version": "1.4.3",
+  "date": "2026-12-02",
   "changes": [
-    "Update Gemini API versions."
+    "新增简体中文界面和 AI 解析。"
   ]
 }

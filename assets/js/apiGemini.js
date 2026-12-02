@@ -2,13 +2,13 @@
 
 import { state, TEXT_MODEL, TTS_MODEL } from './state.js';
 import { DB } from './db.js';
-import { getLocaleMeta } from './i18n.js';
+import { getLocaleMeta, t } from './i18n.js';
 import { normalizeExamOutput } from './examNormalize.js';
 
 function ensureCandidateText(data) {
     if (data?.error) throw new Error(data.error.message || 'Gemini API error');
     const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) throw new Error('Gemini 回傳內容為空');
+    if (!text) throw new Error(t('geminiEmptyResponse'));
     return text;
 }
 
